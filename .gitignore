@@ -3,7 +3,8 @@
 /node_modules
 /build
 .env
-/src/generated/prisma
+/src/generated/prisma/
+/prisma/migrations/
 /.claude
 /.agents
 /.windsurf

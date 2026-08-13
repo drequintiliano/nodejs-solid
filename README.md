@@ -40,7 +40,7 @@ GymPass style app.
 - O - 
 - L - 
 - I - 
-# D - Dependency Inversion Principle
+### D - Dependency Inversion Principle
 
 - Exemplo ruim sem (DIP)
 ```typescript

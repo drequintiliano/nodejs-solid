@@ -40,4 +40,56 @@ GymPass style app.
 - O - 
 - L - 
 - I - 
-- D - Dependency Inversion Principle
+# D - Dependency Inversion Principle
+
+- Exemplo ruim sem (DIP)
+```typescript
+class MySQLDatabase {
+  save(data: string): void {
+    console.log("Salvando no MySQL:", data);
+  }
+}
+
+class PedidoService {
+  private database = new MySQLDatabase(); // Acoplamento forte!
+
+  efetuarPedido(pedido: string): void {
+    this.database.save(pedido);
+  }
+}
+```
+
+- Exemplo Correto
+```typescript
+// 1. A Abstração (Interface)
+interface IDatabase {
+  save(data: string): void;
+}
+
+// 2. Detalhe de baixo nível implementando a abstração
+class MySQLDatabase implements IDatabase {
+  save(data: string): void {
+    console.log("Salvando no MySQL:", data);
+  }
+}
+
+class MongoDatabase implements IDatabase {
+  save(data: string): void {
+    console.log("Salvando no MongoDB:", data);
+  }
+}
+
+// 3. Módulo de alto nível depende da abstração (Injeção via construtor)
+class PedidoService {
+  constructor(private database: IDatabase) {} // Depende de IDatabase, não de uma classe concreta
+
+  efetuarPedido(pedido: string): void {
+    this.database.save(pedido);
+  }
+}
+
+// 4. Uso prático
+const bancoMySQL = new MySQLDatabase();
+const servico = new PedidoService(bancoMySQL);
+servico.efetuarPedido("Livro TypeScript");
+```

@@ -1,6 +1,6 @@
 import { expect, describe, it, beforeEach, afterEach, vi } from "vitest";
 import { InMemoryCheckInsRepository } from "../../repositories/in-memory/in-memory-check-ins-repository.js";
-import { CheckInUseCase } from "../checkin.js";
+import { CheckInUseCase } from "../check-in.js";
 import { InMemoryGymsRepository } from "../../repositories/in-memory/in-memory-gyms-repository.js";
 import { Decimal } from "@prisma/client/runtime/library";
 import { MaxDistanceError } from "../errors/max-distance-erros.js";

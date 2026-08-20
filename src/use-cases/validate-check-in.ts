@@ -2,6 +2,7 @@ import type { CheckIn } from "@prisma/client";
 import type { CheckInsRepository } from "../repositories/check-ins-repository.js";
 import { ResourceNotFoundError } from "./errors/resource-not-found-error.js";
 import dayjs from "dayjs";
+import { LateCheckInValidationError } from "./errors/late-check-in-validation-error.js";
 
 interface ValidateCheckInUseCaseRequest {
   checkInId: string;
@@ -33,7 +34,7 @@ export class ValidateCheckInUseCase {
     )
 
     if (distanceInMinutesFromCheckInCreation > LIMIT_TIME_IN_MIN_TO_VALIDATE) {
-      throw new Error();
+      throw new LateCheckInValidationError();
     }
 
     checkIn.validated_at = new Date();

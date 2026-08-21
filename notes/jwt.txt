@@ -1,0 +1,32 @@
+JWT: JSON Web Token
+
+Usuário faz login
+    envia email e senha
+
+backend cria um token UNICO e não modificável e STATELESS
+
+STATELESS: Não armazenado em nenhuma estrutura de persistencia de dados (BD);
+
+Backend: quando vai criar o token ele usa uma PALAVRA-CHAVE (string)
+
+Palavra-Chave: 'askdhoaskdhasdkhaoksd123nu19238ndasoj'
+
+Email/senha -> header.payload.sign 
+
+o Backend é o unico sistema que tem acesso a palavra chave, o unico que pode fazer o decode ou encode dessa palavra chave
+
+Na anatomia do JWT existe alguns algoritmos para criar o token: 
+HS256 -> que usa uma palavra chave em texto, comum para aplicações mais simples, para poder criar o token
+RS256 -> que usa chave privada/publica 
+
+como vou saber qual user é dono daquele token?
+através do id do usuario (subject)
+sub: 123456789
+
+verify signature
+mudando qualquer informação dentro do payload, a assinatura ela muda (sign)
+
+Login => JWT 
+
+JWT => vai ser utilizado em todas as requisições dali pra frente
+Header: Authorization: Bearer JWT 
